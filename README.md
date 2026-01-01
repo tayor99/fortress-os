@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fortress OS - Personal Life Dashboard
 
-## Getting Started
+A cyberpunk-themed personal dashboard to track your 2026 goals: career progression, financial savings ("Japa Fund"), fitness metrics, and daily habits.
 
-First, run the development server:
+## 🚀 Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **UI Components**: shadcn/ui (Radix Primitives)
+- **Database**: Supabase (PostgreSQL)
+- **Charts**: Recharts
+- **Icons**: Lucide React
+- **Drag & Drop**: @hello-pangea/dnd
+
+## 🎨 Design Theme
+
+**Cyberpunk / Hacker Dark Mode**
+
+- Background: Deep Black (`#09090b`)
+- Primary Accent: Neon Green (success/money indicators)
+- Secondary Accent: Electric Blue (career/tech elements)
+- Fonts: Inter (UI), JetBrains Mono (data/numbers)
+
+## 📦 Installation
+
+1. **Clone and install dependencies**:
+
+```bash
+cd fortress-os
+npm install
+```
+
+2. **Set up Supabase**:
+
+   - Create a new project at [supabase.com](https://supabase.com)
+   - Copy your project URL and anon key
+   - Create a `.env.local` file:
+
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=your-project-url.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+   ```
+
+3. **Initialize the database**:
+
+   - Go to your Supabase project SQL editor
+   - Copy and run the SQL schema from `supabase-schema.sql`
+
+4. **Run the development server**:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the dashboard.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📊 Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Phase 1 (MVP)
 
-## Learn More
+- ✅ **Daily Habit Tracker**: GitHub-style heatmap showing 365 days of habit completion
+- ✅ **Countdown Timer**: Days until September 1, 2026 departure date
+- ✅ **Quick Log Entry**: Fast input for today's habits
 
-To learn more about Next.js, take a look at the following resources:
+### Phase 2
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 🔄 **Career Kanban Board**: Drag-and-drop job application tracking
+- 5 columns: To Apply → Applied → Interviewing → Offer → Rejected
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Phase 3
 
-## Deploy on Vercel
+- 💰 **Japa Fund**: Financial dashboard with savings gauge chart
+- NGN to USD converter
+- Monthly finance tracking
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Phase 4
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 💪 **Fitness Analytics**: Weight loss and performance charts
+- Track body weight, pushups, skip time, squats
+
+## 🗄️ Database Schema
+
+The app uses 4 main tables:
+
+1. **`daily_logs`**: Track 4 daily habits (no phone AM, prayer/study, deep work, workout)
+2. **`job_applications`**: Career pipeline with status tracking
+3. **`monthly_finance`**: Income, savings, and visa readiness score
+4. **fitness_logs`**: Weekly body metrics
+
+See `supabase-schema.sql` for the complete schema.
+
+## 🎯 Development Roadmap
+
+- [x] Project setup and configuration
+- [ ] Dashboard with countdown and habit heatmap
+- [ ] Daily log input modal
+- [ ] Career Kanban board
+- [ ] Finance tracking and charts
+- [ ] Fitness analytics
+- [ ] Settings page
+
+## 📝 License
+
+Personal project - all rights reserved.
